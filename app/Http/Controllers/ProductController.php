@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreProductRequest;
 use App\Http\Requests\UpdateProductRequest;
 use App\Models\Product;
+use Illuminate\Http\Request;
+
 
 class ProductController extends Controller
 {
@@ -32,12 +34,22 @@ class ProductController extends Controller
         return view('products.edit', compact('product'));
     }
 
-    public function update(UpdateProductRequest $request, Product $product)
-    {
-        $product->update($request->validated());
-        return redirect()->route('products.index')
-                         ->with('success', 'Product updated successfully');
-    }
+    public function update(Request $request, $id)
+{
+    $validated = $request->validate([
+        'name'  => 'required|string|min:2|max:255',
+        'price' => 'required|numeric|gte:0',
+    ]);
+
+    $product = Product::findOrFail($id);
+    $product->update($validated);
+
+    return redirect()->route('products.index')
+    ->with('success', 'Product updated successfully');
+
+}
+
+
 
     public function destroy(Product $product)
     {

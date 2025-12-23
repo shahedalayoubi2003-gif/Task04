@@ -3,9 +3,17 @@
 @method('PUT')
 
 <input type="text" name="name" value="{{ old('name', $product->name) }}">
+@error('name')
+    <div style="color:red;">{{ $message }}</div>
+@enderror
+
 <br>
 
-<input type="text" name="price" value="{{ old('price', $product->price) }}">
+<input type="number" name="price" value="{{ old('price', $product->price) }}">
+@error('price')
+    <div style="color:red;">{{ $message }}</div>
+@enderror
+
 <br>
 
 <button>Update</button>
